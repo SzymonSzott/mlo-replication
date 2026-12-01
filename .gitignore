@@ -2,3 +2,4 @@ results/
 *.bak
 *.bak[0-9]
 __pycache__/
+fig-26-27-28-discussion/matlab/figures/

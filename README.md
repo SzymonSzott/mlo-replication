@@ -9,7 +9,8 @@ eight studies in the MATLAB WLAN Toolbox and in ns-3.
 ## Layout
 
 One folder per figure in the paper, named after its number; figures from a single sweep
-share a folder. Each has a `matlab/` and an `ns-3/` subfolder.
+share a folder. Each has a `matlab/` and an `ns-3/` subfolder, except
+`fig-26-27-28-discussion/`, which is MATLAB-only.
 
 Scripts are named after the figure: `figNN_<name>.m` is the MATLAB scenario,
 `figNN_<name>.cc` the ns-3 scenario, and `figNN_<name>_run.py` or `_run.sh` the driver
@@ -22,12 +23,16 @@ both of their folders.
 `common/matlab/` contains the node placement and traffic functions in `supporting_func/`,
 and `mlojobs.m`, which returns the parameter combinations of a scenario.
 
-Figures with no folder are topology and protocol illustrations, or Discussion summaries
-computed from the scenarios above.
+Figures with no folder are topology and protocol illustrations.
 
-Each folder also has a `data/` subfolder with the simulation output behind its figure, so
-the published numbers can be checked without rerunning the sweeps. `DATA.md` says which
-file belongs to which figure and what the columns mean.
+`fig-26-27-28-discussion/matlab/` holds the three Discussion summary figures. These run no
+simulation of their own: each script carries the values aggregated from the scenarios
+above and only redraws them, so the folder has no `data/` subfolder. They write to
+`figures/` beside the script unless `outDir` is set first.
+
+Every other folder also has a `data/` subfolder with the simulation output behind its
+figure, so the published numbers can be checked without rerunning the sweeps. `DATA.md`
+says which file belongs to which figure and what the columns mean.
 
 ## MATLAB
 
