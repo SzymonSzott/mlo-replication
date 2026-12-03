@@ -23,6 +23,9 @@ both of their folders.
 `common/matlab/` contains the node placement and traffic functions in `supporting_func/`,
 and `mlojobs.m`, which returns the parameter combinations of a scenario.
 
+`common/plots/` contains the code that draws the generated figures from the simulation
+output, one generator per tool, with its own README.
+
 Figures with no folder are topology and protocol illustrations.
 
 `fig-26-27-28-discussion/matlab/` holds the three Discussion summary figures. These run no
