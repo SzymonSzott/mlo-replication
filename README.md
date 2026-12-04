@@ -23,6 +23,12 @@ both of their folders.
 `common/matlab/` contains the node placement and traffic functions in `supporting_func/`,
 and `mlojobs.m`, which returns the parameter combinations of a scenario.
 
+`_common/` contains the two headers the ns-3 scenarios share. `e2e-arp.h` fills the ARP
+caches directly and runs a warm-up flow on UDP port 49000, so association, address
+resolution and block ack setup are over before the measurement starts; the result
+collectors skip that port. `e2e-percentiles.h` prints the 50th, 95th and 99th latency
+percentiles from the delay histogram.
+
 `common/plots/` contains the code that draws the generated figures from the simulation
 output, one generator per tool, with its own README.
 
@@ -65,6 +71,10 @@ them to the path alongside `common/matlab`.
 Copy the `.cc` file into the `scratch/` directory of an ns-3 tree, build, then run the
 driver. The drivers contain build paths from the machine the simulations were run on, so
 adjust those first.
+
+Six of the scenarios include headers from `_common/` as `../_common/`, so that folder
+has to sit one directory above the `.cc` file. With the `.cc` in `scratch/` itself, copy
+`_common/` into the ns-3 root.
 
 All results were produced with ns-3.46.1.
 

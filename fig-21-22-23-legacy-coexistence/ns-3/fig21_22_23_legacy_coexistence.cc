@@ -38,7 +38,7 @@
  *   MCS       : ConstantRateWifiManager, HeMcs8 (legacy HE-SU) / EhtMcs8 (MLDs).
  *   Channel BW: 2.4 GHz=20 MHz (HT cap), 5/6 GHz=80 MHz (paper-faithful EHT).
  *   Payload   : 12000 bits (= 1500 bytes), same as paper Table I.
- *   MAC       : DCF with RTS/CTS enabled.
+ *   MAC       : DCF.
  *
  * ── Parameters ───────────────────────────────────────────────────────────────
  *   --legacyFraction  : fraction of legacy STAs ∈ (0,1)  default 0.3 → 30 %
@@ -121,6 +121,7 @@ main(int argc, char* argv[])
     uint32_t    payloadSize    = 1500;   // bytes  (paper: 12000 bits)
     bool        emlsr          = false;
     double      startupGuard   = 1.0;    // s before traffic starts
+    int64_t     ampdu          = -1;     // BE_MaxAmpduSize [B]; 0 disables A-MPDU, -1 keeps the ns-3 default
 
     CommandLine cmd(__FILE__);
     cmd.AddValue("legacyFraction", "Fraction of legacy STAs [0,1]",       legacyFraction);
@@ -130,6 +131,7 @@ main(int argc, char* argv[])
     cmd.AddValue("payloadSize",    "UDP payload bytes",                      payloadSize);
     cmd.AddValue("emlsr",          "Enable EMLSR on the MLDs",               emlsr);
     cmd.AddValue("startupGuard",   "Idle time before traffic starts [s]",    startupGuard);
+    cmd.AddValue("ampdu",          "BE_MaxAmpduSize [B], 0 disables A-MPDU", ampdu);
     cmd.Parse(argc, argv);
 
     NS_ABORT_MSG_IF(caseId != "A" && caseId != "B" && caseId != "C",
@@ -152,7 +154,10 @@ main(int argc, char* argv[])
               << "Case=" << caseId << "  EMLSR=" << (emlsr ? "on" : "off")
               << "  numLegacy=" << numLegacy
               << "  numMLDs=" << numMlds
-              << "  simTime=" << simTime << "s\n\n";
+              << "  simTime=" << simTime << "s\n";
+    std::cout << "ampdu=";
+    if (ampdu < 0) std::cout << "default"; else std::cout << ampdu;
+    std::cout << "\n\n";
 
     // -----------------------------------------------------------------------
     //  Spectrum channels
@@ -195,6 +200,10 @@ main(int argc, char* argv[])
     //  MAC queue
     // -----------------------------------------------------------------------
     Config::SetDefault("ns3::WifiMacQueue::MaxSize", QueueSizeValue(QueueSize("1024p")));
+
+    if (ampdu >= 0)
+        Config::SetDefault("ns3::WifiMac::BE_MaxAmpduSize",
+                           UintegerValue(static_cast<uint32_t>(ampdu)));
 
     // -----------------------------------------------------------------------
     //  WiFi helpers

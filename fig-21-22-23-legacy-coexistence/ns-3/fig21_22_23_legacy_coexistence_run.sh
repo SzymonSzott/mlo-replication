@@ -4,7 +4,7 @@ NS3=~/ns-3.46.1/build/scratch/ns3.46.1-fig21_22_23_legacy_coexistence-default
 OUT=~/ns3runs/4_3b
 LOG=~/ns3runs/4_3b_attempts.log
 mkdir -p "$OUT"
-SIM=10; GUARD=5; STAS=50; WANT=10; MAXSEED=40; PAR=2
+SIM=60; GUARD=5; STAS=50; WANT=10; MAXSEED=40; PAR=2
 
 point() {
   e=$1; pct=$2
@@ -15,7 +15,7 @@ point() {
     [ -s "$f" ] && continue
     frac=$(awk "BEGIN{print $pct/100}")
     o=$("$NS3" --caseId=B --legacyFraction=$frac --totalStas=$STAS --simTime=$SIM \
-        --emlsr=$e --startupGuard=$GUARD --RngRun=$r 2>&1)
+        --emlsr=$e --startupGuard=$GUARD --RngRun=$r --ampdu=0 2>&1)
     at=$(echo "$o" | sed -n 's/^AggThr_Total: *\([0-9.eE+-]*\).*/\1/p')
     if [ -n "$at" ]; then
       al=$(echo "$o" | sed -n 's/^AggThr_Legacy: *\([0-9.eE+-]*\).*/\1/p')
